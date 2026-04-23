@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <string.h>
+
+int getRandomNumber() {
+    return rand () % 100 + 1;
+
+}
+const char* giveHint(int number,int guess) {
+    if (guess > (number + 10) || guess < (number - 10)){
+    return "COLD🥶";
+}  else if (number == guess) {
+    return "Right";
+} else {
+    return "HOT😎";
+}
+}
+
+void runGuess(){
+    int secretNumber = getRandomNumber();
+    int user_guess;
+    const char* hint;
+  printf("Hint- if HOT:You are close to random number, if COLD:you are far from random number\n");
+   while (1)
+   {
+    // printf("Hint- if HOT:You are close to random number, if COLD:you are not that close to random number\n");
+    printf("Enter the Number between 1 to 100: ");
+    scanf("%d",&user_guess);
+    hint=giveHint(secretNumber,user_guess);
+    if(strcmp(hint,"Right") == 0){
+        printf("Congrats you won!🎉🎉\n");
+        break;
+   } else {
+    printf("%s\n",hint);
+   }
+ }
+}
+int main()
+{
+   
+       srand(time(0));
+       runGuess();
+        
+    
+    return 0;
+}
